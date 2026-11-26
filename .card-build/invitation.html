@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8" />
+<title>કંકોત્રી — તરુણ અને કૃપા</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Space+Mono:ital,wght@0,400;1,400&family=Noto+Serif+Gujarati:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ivory: #f9efdc;
+    --paper: #f3e5c9;
+    --wine: #5a0f18;
+    --wine-deep: #400a11;
+    --maroon: #7c1c25;
+    --saffron: #d9892b;
+    --gold: #c39343;
+    --gold-2: #e0b96a;
+    --green: #1f4735;
+    --ink: #2b1a12;
+    --ink-soft: #6b4f3f;
+    --guj: "Noto Serif Gujarati", serif;
+    --display: "Bodoni Moda", "Times New Roman", serif;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --mono: "Space Mono", "Courier New", monospace;
+    --script: "Pinyon Script", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #e6dcc8;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page { size: A4; margin: 0; }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background:
+      radial-gradient(110% 70% at 50% 0%, #fdf6e7, transparent 58%),
+      radial-gradient(90% 60% at 50% 100%, #f2e3c6, transparent 60%),
+      var(--ivory);
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='4' cy='4' r='.7' fill='%237c1c25' opacity='.18'/><circle cx='16' cy='16' r='.7' fill='%23c39343' opacity='.3'/></svg>");
+  }
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.25'/></svg>");
+  }
+
+  /* Sari-border frame */
+  .frame {
+    position: absolute;
+    inset: 7mm;
+    border: 2.4mm solid var(--wine);
+    box-shadow: inset 0 0 0 0.35mm var(--gold-2);
+    z-index: 2;
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 1.7mm;
+    border: 0.3mm solid rgba(195, 147, 67, 0.9);
+  }
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: 3.6mm;
+    border: 0.18mm solid rgba(195, 147, 67, 0.5);
+  }
+  .corner {
+    position: absolute;
+    z-index: 7;
+    width: 17mm;
+    height: 17mm;
+    color: var(--gold-2);
+  }
+  .corner svg { width: 100%; height: 100%; display: block; }
+  .corner.tl { top: 9mm; left: 9mm; }
+  .corner.tr { top: 9mm; right: 9mm; transform: scaleX(-1); }
+  .corner.bl { bottom: 9mm; left: 9mm; transform: scaleY(-1); }
+  .corner.br { bottom: 9mm; right: 9mm; transform: scale(-1); }
+
+  .toran {
+    position: absolute;
+    left: 9mm;
+    right: 9mm;
+    top: 8.6mm;
+    height: 31mm;
+    width: calc(100% - 18mm);
+    z-index: 6;
+  }
+  .watermark {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 55%;
+    width: 142mm;
+    height: 142mm;
+    transform: translate(-50%, -50%);
+    color: var(--gold);
+    opacity: 0.14;
+  }
+  .watermark svg { width: 100%; height: 100%; }
+
+  /* Page 1 */
+  .front-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    padding: 41mm 22mm 13mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .om {
+    position: relative;
+    width: 17mm;
+    height: 17mm;
+    display: grid;
+    place-items: center;
+    border: 0.3mm solid rgba(195, 147, 67, 0.9);
+    border-radius: 50%;
+    background: rgba(253, 246, 231, 0.7);
+  }
+  .om::before {
+    content: "";
+    position: absolute;
+    inset: 1.1mm;
+    border: 0.18mm dashed rgba(195, 147, 67, 0.7);
+    border-radius: 50%;
+  }
+  .om span {
+    font-family: var(--guj);
+    font-size: 19pt;
+    line-height: 1;
+    color: var(--wine);
+    transform: translateY(-0.4mm);
+  }
+  .ganesh {
+    margin-top: 2.6mm;
+    font-family: var(--guj);
+    font-size: 9.4pt;
+    letter-spacing: 0.04em;
+    color: var(--maroon);
+  }
+  .k-title {
+    margin-top: 3.2mm;
+    font-family: var(--guj);
+    font-weight: 500;
+    font-size: 33pt;
+    line-height: 1.1;
+    letter-spacing: 0.015em;
+    color: var(--wine);
+  }
+  .k-tag {
+    margin-top: 2.2mm;
+    font-family: var(--guj);
+    font-size: 9pt;
+    letter-spacing: 0.22em;
+    color: var(--maroon);
+  }
+  .k-sub {
+    margin-top: 1.2mm;
+    font-family: var(--mono);
+    font-size: 5.6pt;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .invite {
+    margin-top: 6mm;
+    max-width: 136mm;
+    font-family: var(--guj);
+    font-size: 10.6pt;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+  .divider {
+    margin-top: 4.6mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4.5mm;
+    color: var(--gold);
+  }
+  .bandhani-line {
+    width: 30mm;
+    height: 3.4mm;
+    background-image:
+      radial-gradient(circle at 1.1mm 1.1mm, var(--saffron) 0.55mm, transparent 0.72mm),
+      radial-gradient(circle at 3.1mm 2.3mm, var(--maroon) 0.5mm, transparent 0.67mm);
+    background-size: 4.2mm 3.4mm;
+    background-repeat: repeat-x;
+    opacity: 0.85;
+  }
+  .kalash { width: 19mm; height: 22mm; }
+  .kalash svg { width: 100%; height: 100%; display: block; }
+  .lotus {
+    width: 14mm;
+    height: 8mm;
+    color: var(--gold);
+  }
+  .lotus svg { width: 100%; height: 100%; display: block; }
+  .foot-lotus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4mm;
+    margin-bottom: 1.8mm;
+  }
+  .foot-lotus .bandhani-line { width: 22mm; }
+
+  .names {
+    margin-top: 4.7mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.94;
+  }
+  .name {
+    font-family: var(--guj);
+    font-weight: 500;
+    font-size: 31pt;
+    letter-spacing: 0.01em;
+    color: var(--wine-deep);
+  }
+  .amp {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 19pt;
+    line-height: 1;
+    color: var(--gold);
+    margin: 1.4mm 0;
+  }
+  .name-en {
+    margin-top: 2.6mm;
+    font-family: var(--mono);
+    font-size: 5.6pt;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .families {
+    margin-top: 4.2mm;
+    font-family: var(--guj);
+    font-size: 8.6pt;
+    letter-spacing: 0.02em;
+    color: var(--maroon);
+  }
+  .families i { font-style: normal; color: var(--gold); padding: 0 2mm; }
+
+  .date-band {
+    margin-top: 5.4mm;
+    width: 134mm;
+    padding: 3.2mm 0 3mm;
+    border-top: 0.3mm solid rgba(195, 147, 67, 0.85);
+    border-bottom: 0.3mm solid rgba(195, 147, 67, 0.85);
+  }
+  .date-guj {
+    font-family: var(--guj);
+    font-size: 15.5pt;
+    font-weight: 500;
+    color: var(--wine);
+  }
+  .muhurat {
+    margin-top: 1.6mm;
+    font-family: var(--guj);
+    font-size: 10.4pt;
+    color: var(--maroon);
+  }
+  .date-en {
+    margin-top: 2.2mm;
+    font-family: var(--mono);
+    font-size: 5.6pt;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .place {
+    margin-top: 4.6mm;
+    font-family: var(--guj);
+    font-size: 10.6pt;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .place strong {
+    display: block;
+    font-family: var(--guj);
+    font-weight: 600;
+    font-size: 15.5pt;
+    letter-spacing: 0.02em;
+    color: var(--wine);
+    margin-bottom: 1mm;
+  }
+  .place .en {
+    display: block;
+    margin-top: 1.4mm;
+    font-family: var(--mono);
+    font-size: 5.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .baraat {
+    margin-top: 3mm;
+    font-family: var(--guj);
+    font-size: 8.8pt;
+    color: var(--maroon);
+  }
+  .baraat b { font-weight: 500; }
+  .k-foot {
+    margin-top: auto;
+    padding-top: 4mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6mm;
+  }
+  .welcome {
+    font-family: var(--guj);
+    font-size: 10.6pt;
+    color: var(--maroon);
+  }
+  .script {
+    font-family: var(--script);
+    font-size: 16pt;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .foot-band {
+    width: 46mm;
+    height: 3mm;
+    margin-top: 0.6mm;
+    background-image:
+      radial-gradient(circle at 1.1mm 1mm, var(--gold) 0.5mm, transparent 0.66mm),
+      radial-gradient(circle at 3.1mm 2.2mm, var(--saffron) 0.48mm, transparent 0.64mm);
+    background-size: 4.2mm 3mm;
+    background-repeat: repeat-x;
+    opacity: 0.8;
+  }
+
+  /* Page 2 */
+  .back-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    padding: 27mm 18mm 13mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .back-head {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .back-om {
+    font-family: var(--guj);
+    font-size: 13pt;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .back-title {
+    margin-top: 1.6mm;
+    font-family: var(--guj);
+    font-weight: 500;
+    font-size: 24pt;
+    line-height: 1.15;
+    color: var(--wine);
+  }
+  .back-sub {
+    margin-top: 1.4mm;
+    font-family: var(--mono);
+    font-size: 5.8pt;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .back-date {
+    margin-top: 1.8mm;
+    font-family: var(--guj);
+    font-size: 8.6pt;
+    color: var(--maroon);
+  }
+  .back-divider {
+    margin: 3.4mm auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4mm;
+    color: var(--gold);
+  }
+
+  .day { margin-top: 4.6mm; }
+  .day__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 1.6mm;
+    border-bottom: 0.3mm solid rgba(90, 15, 24, 0.7);
+  }
+  .day__name {
+    font-family: var(--guj);
+    font-weight: 600;
+    font-size: 12pt;
+    color: var(--wine);
+  }
+  .day__meta {
+    font-family: var(--mono);
+    font-size: 5.6pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .sched {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .sched td {
+    padding: 1.9mm 0;
+    border-bottom: 0.15mm dotted rgba(43, 26, 18, 0.28);
+    vertical-align: baseline;
+  }
+  .sched tr:last-child td { border-bottom: 0; }
+  .ritual {
+    width: 42%;
+    font-family: var(--guj);
+    font-weight: 500;
+    font-size: 10.8pt;
+    color: var(--ink);
+  }
+  .ritual small {
+    display: block;
+    margin-top: 0.6mm;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 8.4pt;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+  }
+  .time {
+    width: 19%;
+    font-family: var(--guj);
+    font-size: 9pt;
+    color: var(--maroon);
+    white-space: nowrap;
+  }
+  .venue {
+    width: 39%;
+    font-family: var(--guj);
+    font-size: 8.8pt;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .panels {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 6.5mm;
+    margin-top: 5.6mm;
+  }
+  .panel h3 {
+    font-family: var(--guj);
+    font-weight: 600;
+    font-size: 10.2pt;
+    color: var(--wine);
+    padding-bottom: 1.8mm;
+    border-bottom: 0.18mm solid rgba(195, 147, 67, 0.7);
+  }
+  .panel h3 span {
+    display: block;
+    margin-bottom: 1mm;
+    font-family: var(--mono);
+    font-size: 5.2pt;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .panel p {
+    margin-top: 2mm;
+    font-family: var(--guj);
+    font-size: 7.8pt;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+  .panel .addr {
+    font-family: var(--guj);
+    font-weight: 500;
+    font-size: 9.8pt;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .panel .en {
+    font-family: var(--serif);
+    font-size: 8.2pt;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .panel .routes { margin-top: 1.6mm; }
+  .panel .routes div {
+    padding: 1.5mm 0;
+    border-bottom: 0.15mm dotted rgba(43, 26, 18, 0.25);
+  }
+  .panel .routes div:last-child { border-bottom: 0; }
+  .panel .routes dt {
+    font-family: var(--guj);
+    font-size: 8.2pt;
+    font-weight: 500;
+    color: var(--maroon);
+  }
+  .panel .routes dd {
+    margin-top: 0.5mm;
+    font-family: var(--guj);
+    font-size: 7.6pt;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .panel .highlight {
+    color: var(--maroon);
+    font-weight: 500;
+  }
+
+  .reply {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    margin-top: 5.2mm;
+    padding: 3.2mm 5mm;
+    background: var(--wine);
+    color: var(--ivory);
+  }
+  .reply::before {
+    content: "";
+    position: absolute;
+    inset: 1.2mm;
+    border: 0.18mm solid rgba(224, 185, 106, 0.45);
+    pointer-events: none;
+  }
+  .reply .seal {
+    width: 15mm;
+    height: 15mm;
+    flex: none;
+    border: 0.3mm solid rgba(224, 185, 106, 0.8);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    color: var(--gold-2);
+  }
+  .reply .seal::before {
+    content: "";
+    position: absolute;
+    inset: 1.1mm;
+    border: 0.18mm dashed rgba(224, 185, 106, 0.55);
+    border-radius: 50%;
+  }
+  .reply .seal span {
+    font-family: var(--display);
+    font-size: 11pt;
+  }
+  .reply .seal em { font-style: italic; color: var(--gold-2); }
+  .reply-copy { flex: 1; }
+  .reply-copy .mono {
+    font-family: var(--mono);
+    font-size: 5.4pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+  }
+  .reply-copy h3 {
+    margin-top: 1.1mm;
+    font-family: var(--guj);
+    font-weight: 500;
+    font-size: 12.6pt;
+    color: var(--ivory);
+  }
+  .reply-copy p {
+    margin-top: 1.4mm;
+    font-family: var(--guj);
+    font-size: 7.8pt;
+    line-height: 1.6;
+    color: rgba(249, 239, 220, 0.75);
+  }
+  .reply .aside {
+    flex: none;
+    text-align: right;
+    font-family: var(--script);
+    font-size: 13pt;
+    line-height: 1.25;
+    color: var(--gold-2);
+  }
+
+  .back-orn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5mm;
+    margin-top: auto;
+    padding-top: 7mm;
+    color: var(--gold);
+  }
+  .back-orn .bandhani-line { width: 30mm; }
+  .back-foot {
+    margin-top: 3mm;
+    padding-top: 3mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6mm;
+  }
+  .back-foot .lang {
+    font-family: var(--guj);
+    font-size: 9pt;
+    color: var(--maroon);
+  }
+  .back-foot .script { font-size: 14pt; }
+  .back-foot .mono {
+    font-family: var(--mono);
+    font-size: 5.6pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<section class="page page--front">
+  <div class="frame"></div>
+  <span class="corner tl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 96V34C4 17 17 4 34 4h62"/><path d="M12 96V38c0-14 11-25 25-25h59" opacity=".55"/><path d="M24 62c16 0 30-12 32-30"/><path d="M42 78c15 0 27-10 31-25" opacity=".6"/><circle cx="24" cy="62" r="2.2" fill="currentColor" stroke="none"/><circle cx="57" cy="47" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+  <span class="corner tr"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 96V34C4 17 17 4 34 4h62"/><path d="M12 96V38c0-14 11-25 25-25h59" opacity=".55"/><path d="M24 62c16 0 30-12 32-30"/><path d="M42 78c15 0 27-10 31-25" opacity=".6"/><circle cx="24" cy="62" r="2.2" fill="currentColor" stroke="none"/><circle cx="57" cy="47" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+  <span class="corner bl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 96V34C4 17 17 4 34 4h62"/><path d="M12 96V38c0-14 11-25 25-25h59" opacity=".55"/><path d="M24 62c16 0 30-12 32-30"/><path d="M42 78c15 0 27-10 31-25" opacity=".6"/><circle cx="24" cy="62" r="2.2" fill="currentColor" stroke="none"/><circle cx="57" cy="47" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+  <span class="corner br"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 96V34C4 17 17 4 34 4h62"/><path d="M12 96V38c0-14 11-25 25-25h59" opacity=".55"/><path d="M24 62c16 0 30-12 32-30"/><path d="M42 78c15 0 27-10 31-25" opacity=".6"/><circle cx="24" cy="62" r="2.2" fill="currentColor" stroke="none"/><circle cx="57" cy="47" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+
+  <svg class="toran" data-toran aria-hidden="true"></svg>
+  <div class="watermark" aria-hidden="true"><svg data-rosette viewBox="0 0 600 600" fill="none" stroke="currentColor"></svg></div>
+
+  <div class="front-content">
+    <div class="om" aria-hidden="true"><span>ૐ</span></div>
+    <p class="ganesh">શ્રી ગણેશાય નમઃ</p>
+    <h1 class="k-title">કંકોત્રી</h1>
+    <p class="k-tag">શુભ વિવાહ</p>
+    <p class="k-sub">Kankotri · Shubh Vivah</p>
+
+    <p class="invite">શ્રી ખોડિયાર માંની કૃપાથી, શ્રી ગણેશજીની કૃપાથી તથા પૂજ્ય વડીલોના આશીર્વાદથી,<br />અમારા લગ્ન મહોત્સવમાં આપ સૌનું હાર્દિક સ્વાગત છે.</p>
+
+    <div class="divider" aria-hidden="true">
+      <span class="bandhani-line"></span>
+      <span class="kalash"><svg viewBox="0 0 120 130" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="60" cy="19" r="9.5" fill="rgba(217,137,43,.12)"/>
+        <path d="M60 9.5v-4"/>
+        <path d="M47 33C38 30 31 22 28 12c13 3 21 11 24 21Z" fill="rgba(31,71,53,.14)" stroke="#1f4735" stroke-width="1"/>
+        <path d="M73 33c9-3 16-11 19-21-13 3-21 11-24 21Z" fill="rgba(31,71,53,.14)" stroke="#1f4735" stroke-width="1"/>
+        <ellipse cx="60" cy="35" rx="24" ry="4.4" fill="rgba(195,147,67,.12)"/>
+        <path d="M43 38c1 6 7 9 17 9s16-3 17-9"/>
+        <path d="M40 47c-10 14-8 40 4 50 6 5 26 5 32 0 12-10 14-36 4-50Z" fill="rgba(195,147,67,.1)"/>
+        <path d="M36 58c10-3 38-3 48 0" opacity=".75"/>
+        <path d="M38 92c13 4 31 4 44 0" opacity=".55"/>
+        <circle cx="53" cy="70" r="1.5" fill="currentColor" stroke="none"/>
+        <circle cx="60" cy="75" r="1.5" fill="currentColor" stroke="none"/>
+        <circle cx="67" cy="70" r="1.5" fill="currentColor" stroke="none"/>
+        <circle cx="60" cy="63" r="1.5" fill="currentColor" stroke="none"/>
+        <path d="M46 103h28"/>
+        <path d="M42 109h36" opacity=".7"/>
+      </svg></span>
+      <span class="bandhani-line"></span>
+    </div>
+
+    <div class="names">
+      <span class="name">તરુણ જાડવ</span>
+      <span class="amp">&amp;</span>
+      <span class="name">કૃપા પાનલિયા</span>
+      <span class="name-en">Tarun Jadav · Krupa Panaliya</span>
+    </div>
+
+    <p class="families">જાડવ પરિવાર<i>·</i>વલ્લભ વિદ્યાનગર<br />પાનલિયા પરિવાર<i>·</i>વલ્લભ વિદ્યાનગર</p>
+
+    <div class="date-band">
+      <p class="date-guj">મંગળવાર · ૧ ડિસેમ્બર ૨૦૨૬</p>
+      <p class="muhurat">મુહૂર્ત: બપોરે ૧:૩૦ કલાકે</p>
+      <p class="date-en">Tuesday 1 December 2026 · Pheras at 1:30 PM</p>
+    </div>
+
+    <p class="place"><strong>ગાયત્રી મંદિર</strong>મોગરી · આનંદ · ગુજરાત<span class="en">Gayatri Mandir · Mogri · Anand</span></p>
+    <p class="baraat">બારાત: સવારે <b>૯:૩૦</b> કલાકે · ગાયત્રી મંદિર માર્ગ</p>
+
+    <div class="k-foot">
+      <div class="foot-lotus" aria-hidden="true">
+        <span class="bandhani-line"></span>
+        <span class="lotus"><svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.15">
+          <path d="M60 56c0-13 0-27 0-42"/>
+          <path d="M60 51C49 47 41 37 39 24c13 4 20 15 21 25"/>
+          <path d="M60 51c11-4 19-14 21-27-13 4-20 15-21 25"/>
+          <path d="M60 53C48 53 36 47 28 37c14 0 26 7 32 14"/>
+          <path d="M60 53c12 0 24-6 32-16-14 0-26 7-32 14"/>
+          <path d="M42 57h36" opacity=".55"/>
+          <circle cx="60" cy="9" r="1.7" fill="currentColor" stroke="none"/>
+        </svg></span>
+        <span class="bandhani-line" style="transform: scaleX(-1)"></span>
+      </div>
+      <p class="welcome">આપની પધરામણી એ અમારા માટે આશીર્વાદ છે</p>
+      <p class="script">With love, Tarun &amp; Krupa</p>
+      <span class="foot-band" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="page page--back">
+  <div class="frame"></div>
+  <span class="corner tl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 96V34C4 17 17 4 34 4h62"/><path d="M12 96V38c0-14 11-25 25-25h59" opacity=".55"/><path d="M24 62c16 0 30-12 32-30"/><path d="M42 78c15 0 27-10 31-25" opacity=".6"/><circle cx="24" cy="62" r="2.2" fill="currentColor" stroke="none"/><circle cx="57" cy="47" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+  <span class="corner tr"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 96V34C4 17 17 4 34 4h62"/><path d="M12 96V38c0-14 11-25 25-25h59" opacity=".55"/><path d="M24 62c16 0 30-12 32-30"/><path d="M42 78c15 0 27-10 31-25" opacity=".6"/><circle cx="24" cy="62" r="2.2" fill="currentColor" stroke="none"/><circle cx="57" cy="47" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+  <span class="corner bl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 96V34C4 17 17 4 34 4h62"/><path d="M12 96V38c0-14 11-25 25-25h59" opacity=".55"/><path d="M24 62c16 0 30-12 32-30"/><path d="M42 78c15 0 27-10 31-25" opacity=".6"/><circle cx="24" cy="62" r="2.2" fill="currentColor" stroke="none"/><circle cx="57" cy="47" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+  <span class="corner br"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 96V34C4 17 17 4 34 4h62"/><path d="M12 96V38c0-14 11-25 25-25h59" opacity=".55"/><path d="M24 62c16 0 30-12 32-30"/><path d="M42 78c15 0 27-10 31-25" opacity=".6"/><circle cx="24" cy="62" r="2.2" fill="currentColor" stroke="none"/><circle cx="57" cy="47" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+
+  <div class="back-content">
+    <header class="back-head">
+      <p class="back-om" aria-hidden="true">ૐ</p>
+      <h2 class="back-title">વિધિ વિધાન</h2>
+      <p class="back-sub">The Celebrations</p>
+      <p class="back-date">૩૦ નવેમ્બર — ૧ ડિસેમ્બર ૨૦૨૬ · વલ્લભ વિદ્યાનગર અને મોગરી</p>
+      <div class="back-divider" aria-hidden="true">
+        <span class="bandhani-line" style="width: 24mm"></span>
+        <span class="bandhani-line" style="width: 24mm; transform: scaleX(-1)"></span>
+      </div>
+    </header>
+
+    <div class="day">
+      <div class="day__head">
+        <h3 class="day__name">પ્રથમ દિવસ</h3>
+        <span class="day__meta">Monday · 30 November</span>
+      </div>
+      <table class="sched">
+        <tbody>
+          <tr>
+            <td class="ritual">ગણેશ પૂજા<small>Ganesh Puja</small></td>
+            <td class="time">સવારે ૯:૦૦</td>
+            <td class="venue">પાનલિયા નિવાસ, વલ્લભ વિદ્યાનગર</td>
+          </tr>
+          <tr>
+            <td class="ritual">હળદી<small>Haldi</small></td>
+            <td class="time">સવારે ૧૦:૩૦</td>
+            <td class="venue">પાનલિયા નિવાસ, વલ્લભ વિદ્યાનગર</td>
+          </tr>
+          <tr>
+            <td class="ritual">મહેંદી<small>Mehndi</small></td>
+            <td class="time">બપોરે ૩:૦૦</td>
+            <td class="venue">પાનલિયા નિવાસ, વલ્લભ વિદ્યાનગર</td>
+          </tr>
+          <tr>
+            <td class="ritual">સંગીત<small>Sangeet Soirée</small></td>
+            <td class="time">સાંજે ૭:૩૦</td>
+            <td class="venue">પાનલિયા લૉન, વલ્લભ વિદ્યાનગર</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="day">
+      <div class="day__head">
+        <h3 class="day__name">વિવાહ દિવસ</h3>
+        <span class="day__meta">Tuesday · 1 December</span>
+      </div>
+      <table class="sched">
+        <tbody>
+          <tr>
+            <td class="ritual">બારાત<small>The Baraat</small></td>
+            <td class="time">સવારે ૯:૩૦</td>
+            <td class="venue">ગાયત્રી મંદિર માર્ગ</td>
+          </tr>
+          <tr>
+            <td class="ritual">વરમાળા અને ફેરા<small>Varmala &amp; Pheras</small></td>
+            <td class="time">બપોરે ૧:૩૦</td>
+            <td class="venue">ગાયત્રી મંદિર, મોગરી</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h3><span>The Setting</span>સ્થળ</h3>
+        <p class="addr">ગાયત્રી મંદિર<br />મોગરી, આનંદ રૂરલ<br />ગુજરાત ૩૮૮૧૨૧</p>
+        <p class="en">22.5276° N · 72.9322° E<br />Day one at our family home, Vallabh Vidyanagar.<br />Pheras at the temple, Mogri.</p>
+      </div>
+      <div class="panel">
+        <h3><span>The Reply</span>જવાબ</h3>
+        <p>આમંત્રણ વેબસાઇટ પર જવાબ આપો.</p>
+        <p class="highlight">કૃપા કરીને ૨૯ નવેમ્બર ૨૦૨૬ સુધીમાં.</p>
+        <p class="en">mohit-panaliya.github.io/Tarun-weds-Krupa</p>
+      </div>
+    </div>
+
+    <div class="reply">
+      <div class="seal" aria-hidden="true"><span>T<em>&amp;</em>A</span></div>
+      <div class="reply-copy">
+        <span class="mono">પ્રેમ સાથે · જાડવ અને પાનલિયા પરિવાર</span>
+        <h3>મોગરીમાં આપના આગમનની રાહ જોઈએ છીએ.</h3>
+        <p>આપની ઉપસ્થિતિ એ જ અમારી સૌથી મોટી ભેટ છે.</p>
+      </div>
+      <div class="aside">Tarun<br />&amp;<br />Krupa</div>
+    </div>
+
+    <div class="back-orn" aria-hidden="true">
+      <span class="bandhani-line"></span>
+      <span class="lotus"><svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.15">
+        <path d="M60 56c0-13 0-27 0-42"/>
+        <path d="M60 51C49 47 41 37 39 24c13 4 20 15 21 25"/>
+        <path d="M60 51c11-4 19-14 21-27-13 4-20 15-21 25"/>
+        <path d="M60 53C48 53 36 47 28 37c14 0 26 7 32 14"/>
+        <path d="M60 53c12 0 24-6 32-16-14 0-26 7-32 14"/>
+        <path d="M42 57h36" opacity=".55"/>
+        <circle cx="60" cy="9" r="1.7" fill="currentColor" stroke="none"/>
+      </svg></span>
+      <span class="bandhani-line" style="transform: scaleX(-1)"></span>
+    </div>
+
+    <div class="back-foot">
+      <span class="lang">॥ શુભં ભવતુ ॥</span>
+      <span class="script">Tarun &amp; Krupa</span>
+      <span class="mono">#TarunWedsKrupa</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const NS = "http://www.w3.org/2000/svg";
+
+    // Toran: marigold strands and mango leaves hanging across the top
+    const toran = document.querySelector("[data-toran]");
+    if (toran) {
+      toran.setAttribute("viewBox", "0 0 760 110");
+      const add = (tag, attrs) => {
+        const el = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        toran.appendChild(el);
+        return el;
+      };
+      add("path", {
+        d: "M6 8 Q380 32 754 8",
+        fill: "none",
+        stroke: "#c39343",
+        "stroke-width": "0.9",
+      });
+      add("path", {
+        d: "M6 12 Q380 38 754 12",
+        fill: "none",
+        stroke: "#c39343",
+        "stroke-width": "0.35",
+        opacity: ".55",
+      });
+      const strands = 29;
+      for (let i = 0; i < strands; i += 1) {
+        const t = i / (strands - 1);
+        const x = (1 - t) * (1 - t) * 6 + 2 * (1 - t) * t * 380 + t * t * 754;
+        const y = (1 - t) * (1 - t) * 8 + 2 * (1 - t) * t * 32 + t * t * 8 + 4;
+        const len = 18 + Math.sin(Math.PI * t) * 46;
+        add("line", {
+          x1: x, y1: y, x2: x, y2: y + len,
+          stroke: "rgba(195,147,67,.45)", "stroke-width": ".35",
+        });
+        // mango leaves
+        add("ellipse", {
+          cx: x - 3.4, cy: y + 4.6, rx: 5.4, ry: 1.7,
+          fill: "#1f4735", opacity: ".85",
+          transform: `rotate(-42 ${x} ${y})`,
+        });
+        add("ellipse", {
+          cx: x + 3.4, cy: y + 4.6, rx: 5.4, ry: 1.7,
+          fill: "#2a5b43", opacity: ".85",
+          transform: `rotate(42 ${x} ${y})`,
+        });
+        // marigold chain
+        let step = 0;
+        for (let d = y + 8; d <= y + len; d += 6.8) {
+          add("circle", {
+            cx: x, cy: d, r: 3.5,
+            fill: ["#d9892b", "#e0a43c", "#c8751f"][step % 3],
+            stroke: "rgba(150,90,20,.35)", "stroke-width": ".25",
+          });
+          step += 1;
+        }
+        add("circle", {
+          cx: x, cy: y + len + 3.4, r: 2.4,
+          fill: "#c39343",
+        });
+      }
+    }
+
+    // Rosette watermark behind the names
+    const rosette = document.querySelector("[data-rosette]");
+    if (rosette) {
+      const add = (tag, attrs) => {
+        const el = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        rosette.appendChild(el);
+        return el;
+      };
+      [292, 262, 206, 118].forEach((r, i) => {
+        add("circle", {
+          cx: 300, cy: 300, r,
+          "stroke-width": i % 2 ? ".5" : ".8",
+          opacity: ".6",
+          "stroke-dasharray": i === 1 ? "2 8" : "none",
+        });
+      });
+      const petals = 30;
+      for (let i = 0; i < petals; i += 1) {
+        const angle = (360 / petals) * i;
+        add("ellipse", {
+          cx: 300, cy: 176, rx: 22, ry: 112,
+          "stroke-width": ".6",
+          opacity: ".5",
+          transform: `rotate(${angle} 300 300)`,
+        });
+        add("ellipse", {
+          cx: 300, cy: 236, rx: 10, ry: 58,
+          "stroke-width": ".45",
+          opacity: ".35",
+          transform: `rotate(${angle + 180 / petals} 300 300)`,
+        });
+        const rad = ((angle - 90) * Math.PI) / 180;
+        add("circle", {
+          cx: 300 + Math.cos(rad) * 292,
+          cy: 300 + Math.sin(rad) * 292,
+          r: 2.2,
+          fill: "currentColor",
+          stroke: "none",
+          opacity: ".65",
+        });
+      }
+    }
+  })();
+</script>
+</body>
+</html>
